@@ -20,6 +20,8 @@ public class assitedTuner extends LinearOpMode {
 
         //    driveTrain Drive = new driveTrain();
         Launcher Launch = new Launcher();
+        servoGate Gate = new servoGate();
+        Intake Intake = new Intake();
 
 
         boolean Debug = true;
@@ -50,6 +52,8 @@ public class assitedTuner extends LinearOpMode {
 
 //        Drive.init(this);
         Launch.init(this, Debug);
+        Gate.init(this);
+        Intake.init(this);
 
         if (Debug) {
             telemetry.addLine("flyWheelTest init complete");
@@ -57,6 +61,10 @@ public class assitedTuner extends LinearOpMode {
 
         waitForStart();
         while (opModeIsActive()) {
+
+            Gate.Active();
+
+            Intake.fullPower();
 //            telemetry.update();
 
             if (newGamePad1.start.released && Debug) {
@@ -135,6 +143,7 @@ public class assitedTuner extends LinearOpMode {
                 case 6:
                     telemetry.addData("ideal Kp", idealKp);
                     telemetry.addData("ideal Kf", idealKf);
+                    telemetry.addData("max velocity", maxVelocity);
                     telemetry.addData("target velocity", targetVelocity);
 
             }

@@ -20,31 +20,28 @@ public class Tuning {
         return new MecanumTuner();
     }
 
-//    @Tuner
-//    public static Procedure tests() {
-//        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig), null, null);
-//    }
+
 
     @Tuner
     public static Procedure pinpointTuner() {
         return new PinpointTuner();
     }
-     //can do either first doesn't matter.// IS A FOUR BAR ODO THING JUDAH SAID.
-
-
-
-
+//     //can do either first doesn't matter.// IS A FOUR BAR ODO THING JUDAH SAID.
+//
+//
+//
+//
     @Tuner
     public static Procedure foresightTuner() {
         return new ForesightTuner((hardwareMap) -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig), (hardwareMap) -> new Mecanum(hardwareMap, Constants.drivetrainConfig));
     }
-    // Foresight must be done after Mecanum and Pinpoint is complete.
-    // MOVE FIVE INCHES NO MATTER WHAT
-
-    @Tuner
-    public static Procedure tests() {
-        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig), (hardwareMap -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig)), () -> new Foresight(Constants.foresightConfig));
-    }
+//    // Foresight must be done after Mecanum and Pinpoint is complete.
+//    // MOVE FIVE INCHES NO MATTER WHAT
+//
+//    @Tuner
+//    public static Procedure tests() {
+//        return new Tests(hardwareMap -> new Mecanum(hardwareMap, Constants.drivetrainConfig), (hardwareMap -> new PinpointLocalizer(hardwareMap, Constants.localizerConfig)), () -> new Foresight(Constants.foresightConfig));
+//    }
 
 }
 

@@ -90,13 +90,15 @@ public class Launcher {
             if (maxV < currentV) {
                 maxV = currentV;
             }
+            opmode.telemetry.addData("Max velocity: ", maxV);
+            opmode.telemetry.update();
         }
         return maxV;
     }
 
     public double kfTest(double target, double kf, boolean Debug) {
         kfidx = kf / 2;
-        while (kfidx < (2 * kf / 3)) {
+        while (kfidx <= (3*kf / 2)) {
             double currentV = flyWheelM.getVelocity();
             double error = target - currentV;
             velocity(0, kfidx, target, Debug);
@@ -161,7 +163,7 @@ public class Launcher {
             opmode.telemetry.addData("Current Velocity: ", getV());
             opmode.telemetry.addData("Current error: ", error);
             opmode.telemetry.update();
-            while (!VDip && error > 5) {
+            while (!VDip && error > 120) {
                 error = target - getV();
                 opmode.telemetry.addData("Spinning up", null);
                 opmode.telemetry.update();

@@ -19,7 +19,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.GamepadStates;
 
 import java.util.List;
-
 // this too
 
 
@@ -117,19 +116,25 @@ public class teleop extends LinearOpMode {
 //                }
 //            }
 
-                if (newGamePad2.b.released) {
-                    telemetry.addLine("right trigger");
+            if (newGamePad2.right_trigger.state) {
+                Launcher.set(1800);
+            } else {
+                Launcher.stop();
+            }
 
-                    Gate.Hold();
+            if (newGamePad2.b.released) {
+                telemetry.addLine("right trigger");
 
-                } else if (newGamePad2.a.released) {
-                    telemetry.addLine("left trigger");
-                    Gate.Active();
-                }
+                Gate.Hold();
 
-                //initialize speed as a variable
-                telemetry.addData("Speed: ", speed);
-                telemetry.update();
+            } else if (newGamePad2.a.released) {
+                telemetry.addLine("left trigger");
+                Gate.Active();
+            }
+
+            //initialize speed as a variable
+            telemetry.addData("Speed: ", speed);
+            telemetry.update();
         }
     }
 }

@@ -8,6 +8,7 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -15,6 +16,8 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.pedropathing.revhub.drivetrains.Mecanum;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -118,20 +121,6 @@ public class autoBlueRight extends LinearOpMode {
         servoGate.init(this);
 
         Scheduler.reset();
-
-//        follower = Constants.create(hardwareMap);
-//        follower.setPose(startBlueFar);
-//        instant(() -> launch.hiveLaunch(true));
-//        schedule(follow(follower, launchToFlowerABFar()));
-//        instant(() -> Flow.setDown());
-//        schedule(follow(follower, flowerToLaunch()));
-//        instant(() -> Flow.setUp());
-//        instant(() -> launch.hiveLaunch(true));
-//        schedule(follow(follower, launchToFlower2()));
-//        schedule(follow(follower, flowerToLaunch2()));
-//        instant(() -> launch.hiveLaunch(true));
-//        schedule(follow(follower, launchToPark()));
-
         schedule(autoBlueRight());
 
         waitForStart();

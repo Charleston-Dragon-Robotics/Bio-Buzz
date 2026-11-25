@@ -73,7 +73,6 @@ public class autoBlueClose extends LinearOpMode {
             telemetry.update();
         }
     }
-
     public Path path1() {
         return Paths.curve(start, point1Control1, point1).linear(start, point1);
     }
