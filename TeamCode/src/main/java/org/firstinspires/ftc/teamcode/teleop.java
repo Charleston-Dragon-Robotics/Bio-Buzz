@@ -88,7 +88,7 @@ public class teleop extends LinearOpMode {
                 Train.multi(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x, Debug);
             }
 
-            if(newGamePad2.left_bumper.state) {
+            if (newGamePad2.left_bumper.state) {
                 Intake.control(0.75);
             } else if (newGamePad2.right_bumper.state) {
                 Intake.control(-0.75);
@@ -96,12 +96,12 @@ public class teleop extends LinearOpMode {
                 Intake.stop();
             }
 
-<<<<<<< HEAD
-            if(newGamePad2.dpad_left.released) {
+
+            if (newGamePad2.dpad_left.released) {
                 Launcher.turnTablePower(-1, true);
-            } else if(newGamePad2.dpad_right.released) {
+            } else if (newGamePad2.dpad_right.released) {
                 Launcher.turnTablePower(1, true);
-            } else{
+            } else {
                 Launcher.turnTablePower(0, true);
                 if (newGamePad2.dpad_left.released) {
                     Launcher.turnTablePower(-1, true);
@@ -109,7 +109,7 @@ public class teleop extends LinearOpMode {
                     Launcher.turnTablePower(1, true);
                 } else {
                     Launcher.turnTablePower(0, true);
-=======
+
 //            if (newGamePad2.left_bumper.state) {
 //                Launcher.turnTablePower(-1, true);
 //            } else if (newGamePad2.right_bumper.state) {
@@ -131,20 +131,22 @@ public class teleop extends LinearOpMode {
 //                }
 //            }
 
-                if (newGamePad2.b.released) {
-                    telemetry.addLine("right trigger");
+                    if (newGamePad2.b.released) {
+                        telemetry.addLine("right trigger");
 
-                    Gate.Hold();
+                        Gate.Hold();
 
-                } else if (newGamePad2.a.released) {
-                    telemetry.addLine("left trigger");
-                    Gate.Active();
->>>>>>> b576221929f9864a603d5bb8b50e03f6d905ff9d
+                    } else if (newGamePad2.a.released) {
+                        telemetry.addLine("left trigger");
+                        Gate.Active();
+
+                    }
+
+                    //initialize speed as a variable
+                    telemetry.addData("Speed: ", speed);
+                    telemetry.update();
                 }
-
-                //initialize speed as a variable
-                telemetry.addData("Speed: ", speed);
-                telemetry.update();
+            }
         }
     }
 }

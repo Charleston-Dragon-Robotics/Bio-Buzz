@@ -22,23 +22,21 @@ public class assitedTuner extends LinearOpMode {
         Launcher Launch = new Launcher();
 
 
-        boolean Debug = true;
+        boolean Debug               = true;
 
-        int VarIDX = 0;
+        int     VarIDX              = 0;
 
-        double changeVal = 0;
+        double  maxVelocity         = Double.parseDouble(null);;
+        int     targetVelocity      = 1500;
 
-        double maxVelocity = 0;
-        int targetVelocity = 1500;
+        double  idealKf             = Double.parseDouble(null);;
+        double  idealKp             = Double.parseDouble(null);;
+        double  maxError            = Double.parseDouble(null);;
 
-        double idealKf = 0;
-        double idealKp = 0;
-        double maxError = 0;
-
-        double kf = 0;
-        double kp = 0;
-        double ki = 0;
-        double kd = 0;
+        double  kf                  = Double.parseDouble(null);;
+        double  kp                  = Double.parseDouble(null);;
+        double  ki                  = Double.parseDouble(null);;
+        double  kd                  = Double.parseDouble(null);;
 
         GamepadStates newGamePad1 = new GamepadStates(gamepad1);
         GamepadStates newGamePad2 = new GamepadStates(gamepad2);
@@ -136,6 +134,7 @@ public class assitedTuner extends LinearOpMode {
                     telemetry.addData("ideal Kp", idealKp);
                     telemetry.addData("ideal Kf", idealKf);
                     telemetry.addData("target velocity", targetVelocity);
+
 
             }
 
