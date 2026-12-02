@@ -69,9 +69,9 @@ public class NoFlowerServoCode extends LinearOpMode {
     private Command shoot() {
         return sequential(
                 instant(() -> servoGate.Active()),
-                instant(() -> intake.fullPower()),
+                instant(() -> intake.control(0.5)),
                 instant(() -> launch.PHiveLaunch()),
-                waitMs(1500),
+                waitMs(4500),
                 instant(() -> launch.stop())
         );
     }
@@ -85,33 +85,34 @@ public class NoFlowerServoCode extends LinearOpMode {
     public Command autoRoutine() {
         return sequential(
                 //Opens servoGate, powers intake, and launches from first position.
-                shoot(),
+//                shoot(),
                 //After launch stop, sets close servoGate to hold pollen, heads to the garden for pollen, then stops intake.
-                parallel(
-                        instant(() -> servoGate.Hold()),
-                        follow(follower, launchtoGarden()),
-                        waitMs(1500),
-                        instant(() -> intake.stop())),
-                // Heads to launch, opens gate, pushes pollen to the launcher, and launches.
-                follow(follower, gardentoLaunch()),
-                shoot(),
-                // Closes servo gate, moves to where player would set pollen, stops the intake after a second and a half, and heads to launch.
-                parallel(
-                        instant(() -> servoGate.Hold()),
-                        follow(follower, launchtoPlayer()),
-                        waitMs(3000),
-                        instant(() -> intake.stop()),
-                        follow(follower, playertoLaunch())),
-                // Launches, opens servo gate, and pushes the pollen into launcher using intake.
-                shoot(),
-                //Stops launcher, and intake.
-                instant(() -> launch.stop()),
-                instant(() -> intake.stop()));
-    }
+                follow(follower, launchtoGarden())
 
+//                // Heads to launch, opens gate, pushes pollen to the launcher, and launches.
+//                follow(follower, gardentoLaunch()),
+//                shoot(),
+//                // Closes servo gate, moves to where player would set pollen, stops the intake after a second and a half, and heads to launch.
+//                parallel(
+//                        instant(() -> servoGate.Hold()),
+//                        follow(follower, launchtoPlayer()),
+//                        waitMs(3000),
+//                        instant(() -> intake.stop()),
+//                        follow(follower, playertoLaunch())),
+//                // Launches, opens servo gate, and pushes the pollen into launcher using intake.
+//                shoot(),
+//                //Stops launcher, and intake.
+//                instant(() -> launch.stop()),
+//                instant(() -> intake.stop())
+        );
+    }
 
     @Override
     public void runOpMode() {
+        servoGate.init(this);
+        intake.init(this);
+        launch.init(this, true);
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
@@ -125,9 +126,6 @@ public class NoFlowerServoCode extends LinearOpMode {
         while (opModeIsActive()) {
             follower.update();
             Scheduler.execute();
-            servoGate.init(this);
-            intake.init(this);
-            launch.init(this, true);
 
 
             telemetry.addData("x", follower.pose().x());
