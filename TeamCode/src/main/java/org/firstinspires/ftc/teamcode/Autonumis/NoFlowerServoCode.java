@@ -1,17 +1,16 @@
 package org.firstinspires.ftc.teamcode.Autonumis;
 
 
-import static com.pedropathing.api.Paths.*;
-
 import com.pedropathing.api.Paths;
 
 
 import com.pedropathing.api.PoseFactory;
-import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.follower.Follower;
+
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.*;
@@ -22,49 +21,56 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subassemblies.servoGate;
 import org.firstinspires.ftc.teamcode.subassemblies.*;
 
 
 @Autonomous(name = "NoFlowerServo", group = "Autonomous")
 public class NoFlowerServoCode extends LinearOpMode {
-
-
-    private Follower follower;
     servoGate servoGate = new servoGate();
-    Launcher launch = new Launcher();
     Intake intake = new Intake();
+    Launcher launch = new Launcher();
+
 
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
+    private final Pose start = poseFactory.of(79.9764, 134.2285, -90);
+    private final Pose launchToGarden = poseFactory.of(113.3861, 136.0326, 0);
+    private final Pose gardenIntakeStart = poseFactory.of(113.3861, 136.0326, 0);
+    private final Pose gardenIntake = poseFactory.of(135.8007, 136.521, 0);
+    private final Pose gardenToLaunchStart = poseFactory.of(135.8007, 136.521, 0);
+    private final Pose gardenToLaunch = poseFactory.of(84.3232, 30.0291, 90);
+    private final Pose gardenToLaunchControl1 = poseFactory.of(116.6069, 24.2862, 0);
+    private final Pose launchToPlayerStart = poseFactory.of(84.3232, 30.0291, 90);
+    private final Pose launchToPlayer = poseFactory.of(137.3576, 55.5696, 0);
+    private final Pose playerToLaunchStart = poseFactory.of(137.3576, 55.5696, 0);
+    private final Pose playerToLaunch = poseFactory.of(83.574, 25.5187, 90);
+    private final Pose point6Start = poseFactory.of(83.574, 25.5187, 90);
+    private final Pose point6 = poseFactory.of(132.9833, 34.8006, 0);
 
-    private final Pose start = poseFactory.of(82.7278, 131.8125, 90);
-    private final Pose launchtoGarden = poseFactory.of(130.091, 137.2118, 180);
-    private final Pose gardentoLaunch = poseFactory.of(85.0018, 30.5348, -4.7745);
-    private final Pose gardentoLaunchControl1 = poseFactory.of(124.3814, 27.2456, 0);
-    private final Pose launchtoPlayer = poseFactory.of(134.746, 12.1718, 171.987);
-    private final Pose launchtoPlayerControl1 = poseFactory.of(103.2871, 16.6003, 0);
-    private final Pose playertoLaunch = poseFactory.of(85.1464, 29.4659, -19.2224);
-
-    public Path launchtoGarden() {
-        return Paths.line(start, launchtoGarden).linear(start, launchtoGarden);
+    public Path launchToGardenPath() {
+        return Paths.line(start, launchToGarden).linear(start, launchToGarden);
     }
 
-
-    public Path gardentoLaunch() {
-        return Paths.curve(launchtoGarden, gardentoLaunchControl1, gardentoLaunch).reverseTangent();
+    public Path gardenIntakePath() {
+        return Paths.line(gardenIntakeStart, gardenIntake).linear(gardenIntakeStart, gardenIntake);
     }
 
-
-    public Path launchtoPlayer() {
-        return Paths.curve(gardentoLaunch, launchtoPlayerControl1, launchtoPlayer).reverseTangent();
+    public Path gardenToLaunchPath() {
+        return Paths.curve(gardenToLaunchStart, gardenToLaunchControl1, gardenToLaunch).linear(gardenToLaunchStart, gardenToLaunch);
     }
 
+    public Path launchToPlayerPath() {
+        return Paths.line(launchToPlayerStart, launchToPlayer).linear(launchToPlayerStart, launchToPlayer);
+    }
 
-    public Path playertoLaunch() {
-        return Paths.line(launchtoPlayer, playertoLaunch).reverseTangent();
+    public Path playerToLaunchPath() {
+        return Paths.line(playerToLaunchStart, playerToLaunch).linear(playerToLaunchStart, playerToLaunch);
+    }
+
+    public Path LaunchToParkPath() {
+        return Paths.line(point6Start, point6).linear(point6Start, point6);
     }
     private Command shoot() {
         return sequential(
@@ -87,36 +93,35 @@ public class NoFlowerServoCode extends LinearOpMode {
                 //Opens servoGate, powers intake, and launches from first position.
 //                shoot(),
                 //After launch stop, sets close servoGate to hold pollen, heads to the garden for pollen, then stops intake.
-                follow(follower, launchtoGarden())
-
+                follow(follower, launchToGardenPath()),
+                instant(() -> intake.fullPower()),
+                follow(follower, gardenIntakePath()),
+                waitMs(1000),
+                instant(() -> intake.stop()),
 //                // Heads to launch, opens gate, pushes pollen to the launcher, and launches.
-//                follow(follower, gardentoLaunch()),
-//                shoot(),
+                follow(follower, gardenToLaunchPath()),
+//                shoot()
 //                // Closes servo gate, moves to where player would set pollen, stops the intake after a second and a half, and heads to launch.
-//                parallel(
-//                        instant(() -> servoGate.Hold()),
-//                        follow(follower, launchtoPlayer()),
-//                        waitMs(3000),
-//                        instant(() -> intake.stop()),
-//                        follow(follower, playertoLaunch())),
+                parallel(
+                        instant(() -> servoGate.Hold()),
+                        follow(follower, launchToPlayerPath()),
+                        instant(() -> intake.fullPower()),
+                        waitMs(3000),
+                        instant(() -> intake.stop()),
+                        follow(follower, playerToLaunchPath())),
+//                follow(follower, LaunchToPark()),
 //                // Launches, opens servo gate, and pushes the pollen into launcher using intake.
 //                shoot(),
 //                //Stops launcher, and intake.
-//                instant(() -> launch.stop()),
-//                instant(() -> intake.stop())
+                instant(() -> launch.stop()),
+                instant(() -> intake.stop())
         );
     }
 
+    public Follower follower;
     @Override
     public void runOpMode() {
-        servoGate.init(this);
-        intake.init(this);
-        launch.init(this, true);
 
-        Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
 
 
         waitForStart();

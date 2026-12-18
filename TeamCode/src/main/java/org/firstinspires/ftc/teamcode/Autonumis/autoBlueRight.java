@@ -21,6 +21,7 @@ import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subassemblies.*;
 
 
@@ -121,6 +122,7 @@ public class autoBlueRight extends LinearOpMode {
         servoGate.init(this);
 
         Scheduler.reset();
+        follower = Constants.create(hardwareMap);
         schedule(autoBlueRight());
 
         waitForStart();
