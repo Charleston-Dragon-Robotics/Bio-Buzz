@@ -18,9 +18,11 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.subassemblies.servoGate;
 import org.firstinspires.ftc.teamcode.subassemblies.*;
 
@@ -77,7 +79,7 @@ public class NoFlowerServoCode extends LinearOpMode {
                 instant(() -> servoGate.Active()),
                 instant(() -> intake.control(0.5)),
                 instant(() -> launch.PHiveLaunch()),
-                waitMs(4500),
+                waitMs(3000),
                 instant(() -> launch.stop())
         );
     }
@@ -96,7 +98,7 @@ public class NoFlowerServoCode extends LinearOpMode {
                 follow(follower, launchToGardenPath()),
                 instant(() -> intake.fullPower()),
                 follow(follower, gardenIntakePath()),
-                waitMs(1000),
+
                 instant(() -> intake.stop()),
 //                // Heads to launch, opens gate, pushes pollen to the launcher, and launches.
                 follow(follower, gardenToLaunchPath()),
@@ -105,8 +107,9 @@ public class NoFlowerServoCode extends LinearOpMode {
                 parallel(
                         instant(() -> servoGate.Hold()),
                         follow(follower, launchToPlayerPath()),
-                        instant(() -> intake.fullPower()),
-                        waitMs(3000),
+                        instant(() -> intake.fullPower())),
+                waitMs(1500),
+                parallel(
                         instant(() -> intake.stop()),
                         follow(follower, playerToLaunchPath())),
 //                follow(follower, LaunchToPark()),
@@ -118,15 +121,18 @@ public class NoFlowerServoCode extends LinearOpMode {
         );
     }
 
-    public Follower follower;
+    public static Follower follower;
     @Override
-    public void runOpMode() {
+    public void runOpMode() throws InterruptedException{
 
+        Scheduler.reset();
 
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        follower.update();
 
         waitForStart();
         schedule(autoRoutine());
-
 
         while (opModeIsActive()) {
             follower.update();

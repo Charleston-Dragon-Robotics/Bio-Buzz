@@ -154,6 +154,9 @@ public class Launcher {
         Hashtable<Double, Double> timetable = new Hashtable<Double, Double>();
 
         while (kpidx < 2) {
+            if (Debug) {
+                opmode.telemetry.addData("***Kpidx < 2***", null);
+            }
             double riseTime = 0;
 //            double currentV = flyWheelM.getVelocity();
             double error = target - getV();
@@ -164,18 +167,27 @@ public class Launcher {
             opmode.telemetry.addData("Current error: ", error);
             opmode.telemetry.update();
             while (!VDip && error > 120) {
+                if (Debug) {
+                    opmode.telemetry.addData("***!VDip && error > 120***", null);
+                }
                 error = target - getV();
                 opmode.telemetry.addData("Spinning up", null);
                 opmode.telemetry.update();
             }
 
             while (!VDip) {
+                if (Debug) {
+                    opmode.telemetry.addData("***!VDip***", null);
+                }
                 velocity(kpidx, kf, target, Debug);
                 error = target - getV();
                 opmode.telemetry.addData("Error: ", error);
                 opmode.telemetry.addData("Waiting for dip...", null);
                 opmode.telemetry.update();
                 if (error > 65) {
+                    if (Debug) {
+                        opmode.telemetry.addData("***error > 65***", null);
+                    }
                     stopwatch.reset();
                     VDip = true;
                     opmode.telemetry.addData("Dip Detected? ", VDip);
@@ -193,6 +205,9 @@ public class Launcher {
             opmode.telemetry.update();
 
             while (VDip && error > 0) {
+                if (Debug) {
+                    opmode.telemetry.addData("***error > 65***", null);
+                }
 
                 error = target - getV();
                 opmode.telemetry.addData("Rising...", null);

@@ -8,7 +8,6 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
@@ -16,8 +15,6 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.revhub.drivetrains.Mecanum;
-import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -26,7 +23,7 @@ import org.firstinspires.ftc.teamcode.subassemblies.*;
 
 
 @Autonomous(name = "autoBlueFar", group = "Autonomous")
-public class autoBlueRight extends LinearOpMode {
+public class autoBlueFar extends LinearOpMode {
 
     Launcher launch = new Launcher();
     flowerServo Flow = new flowerServo();
@@ -78,10 +75,9 @@ public class autoBlueRight extends LinearOpMode {
                 instant(() -> servoGate.Hold()),
                 parallel(
                         follow(follower, launchToFlowerABFar()),
-                        waitMs(1000),
                         instant(() -> Flow.setDown()),
-                        instant(() -> intake.fullPower()),
-                        waitMs(3000)),
+                        instant(() -> intake.fullPower())),
+//                        waitMs(3000)),
                 parallel(
                         instant(() -> intake.stop()),
                         follow(follower, flowerToLaunch())),
